@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package kratos.api;
+
+import "google/protobuf/duration.proto";
+
+option go_package = "go-boilerplate/internal/conf;conf";
+
+message Bootstrap {
+  Server server = 1;
+  Data data = 2;
+  Log log = 3;
+}
+
+message Server {
+  message GRPC {
+    string network = 1;
+    string addr = 2;
+    google.protobuf.Duration timeout = 3;
+    bool disable_reflection = 4;
+  }
+  GRPC grpc = 1;
+}
+
+message Data {
+  message MongoDB {
+    string uri = 1;
+    string database = 2;
+    google.protobuf.Duration timeout = 3;
+    uint64 max_pool_size = 4;
+  }
+  MongoDB mongodb = 1;
+}
+
+message Log {
+  string level = 1;
+  string service_name = 2;
+  string version = 3;
+}

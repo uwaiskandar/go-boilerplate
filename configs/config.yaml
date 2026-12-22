@@ -1,0 +1,18 @@
+server:
+  grpc:
+    network: tcp
+    addr: 0.0.0.0:9000
+    timeout: 5s
+    disable_reflection: false
+
+data:
+  mongodb:
+    uri: mongodb://localhost:27017
+    database: go_boilerplate
+    timeout: 5s
+    max_pool_size: 50
+
+log:
+  level: info
+  service_name: go-boilerplate
+  version: v1.0.0

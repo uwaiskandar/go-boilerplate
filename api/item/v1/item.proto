@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package item.v1;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "go-boilerplate/api/item/v1;v1";
+
+service ItemService {
+  rpc CreateItem (CreateItemRequest) returns (ItemReply);
+  rpc GetItem (GetItemRequest) returns (ItemReply);
+  rpc ListItems (ListItemsRequest) returns (ListItemsReply);
+  rpc UpdateItem (UpdateItemRequest) returns (ItemReply);
+  rpc DeleteItem (DeleteItemRequest) returns (google.protobuf.Empty);
+}
+
+message Item {
+  string id = 1;
+  string sku = 2;
+  string name = 3;
+  string description = 4;
+  double price = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message CreateItemRequest {
+  string sku = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+}
+
+message GetItemRequest {
+  string id = 1;
+}
+
+message ListItemsRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message ListItemsReply {
+  repeated Item items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message UpdateItemRequest {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+}
+
+message DeleteItemRequest {
+  string id = 1;
+}
+
+message ItemReply {
+  Item item = 1;
+}
